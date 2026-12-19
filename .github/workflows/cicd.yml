@@ -1,0 +1,27 @@
+name: CICD Pipeline
+
+on:
+  push:
+
+jobs:
+  code:
+    uses: ./.github/workflows/code.yml
+  buid:
+    needs: code
+    uses:  ./.github/workflows/build.yml
+  test:
+    needs: build
+    uses:  ./.github/workflows/test.yml
+  deploy:
+    needs: test
+    uses:  ./.github/workflows/deploy.yml
+  runs-on: ubuntu-latest
+
+    steps:
+      - name: Clone the code
+        uses: actions/checkout@v7
+
+      - name: Print the message
+        run: echo "Code Cloned"
+      
+    
